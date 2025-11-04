@@ -1,4 +1,4 @@
-<!-- index.html — Landing Page Hivara.ai v2 -->
+<!-- index.html — Landing Page Hivara.ai v3 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -25,11 +25,13 @@
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
+      height: auto;
+      overflow-y: auto;
+      scroll-behavior: smooth;
       font-family: 'Inter', sans-serif;
       background-color: #fff;
       color: var(--black);
-      overflow-x: hidden;
     }
 
     /* ======== HEADER ======== */
@@ -52,14 +54,15 @@
 
     /* ======== HERO ======== */
     .hero {
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       flex-direction: column;
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      margin-bottom: 4rem;
     }
 
     .hero h1 {
@@ -68,6 +71,9 @@
       color: var(--blue);
       margin-bottom: 1rem;
       text-shadow: 0 0 10px rgba(0,92,255,0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
     }
 
     .hero p {
@@ -75,6 +81,14 @@
       max-width: 720px;
       color: #333;
       line-height: 1.6;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+    }
+
+    .fade-in {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
     }
 
     /* ======== SECCIONES ======== */
@@ -83,6 +97,16 @@
       max-width: 1100px;
       margin: auto;
       text-align: center;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     section h2 {
@@ -222,8 +246,8 @@
 
   <!-- 🚀 HERO -->
   <main class="hero">
-    <h1>El CMO que nunca duerme</h1>
-    <p>Hivara.ai es un sistema de inteligencia colectiva de agentes AI que aprende de cada interacción,
+    <h1 id="hero-title">El CMO que nunca duerme</h1>
+    <p id="hero-text">Hivara.ai es un sistema de inteligencia colectiva de agentes AI que aprende de cada interacción,
     optimiza marketing, ventas y retención automáticamente. Escalá tu negocio sin depender de grandes equipos ni agencias.</p>
   </main>
 
@@ -234,11 +258,8 @@
 
     <div class="mockups">
       <!-- ✏️ EDITAR AQUÍ tus imágenes del CRM -->
-      <!-- Línea 255 -->
       <img src="https://i.postimg.cc/7CFR2270/login.jpg" alt="Login CRM Hivara">
-      <!-- Línea 256 -->
       <img src="https://i.postimg.cc/5jnZP6Mx/menu.jpg" alt="Menú Principal CRM Hivara">
-      <!-- Línea 257 -->
       <img src="https://i.postimg.cc/sM9PcGtW/conexiones.jpg" alt="Canales de Conexión CRM Hivara">
     </div>
   </section>
@@ -300,6 +321,29 @@
         size: { value: 3 },
         move: { enable: true, speed: 1.2, direction: "none", out_mode: "bounce" }
       }
+    });
+
+    /* =============================
+       ANIMACIONES EN SCROLL
+    ==============================*/
+    const sections = document.querySelectorAll("section");
+    const heroTitle = document.getElementById("hero-title");
+    const heroText = document.getElementById("hero-text");
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        heroTitle.classList.add("fade-in");
+        heroText.classList.add("fade-in");
+      }, 400);
+    });
+
+    window.addEventListener("scroll", () => {
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          section.classList.add("visible");
+        }
+      });
     });
 
     /* =============================
